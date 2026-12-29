@@ -78,7 +78,7 @@ Add any other files you want to keep.
 
 #### 1. Clone this repository
 ```bash
-git clone https://github.com/typovrak/nixos.git ~/nixos
+git clone https://github.com/gpaulissen/nixos.git ~/nixos
 test -f ~/nixos/variables.nix || cp ~/nixos/variables.nix.template ~/nixos/variables.nix
 ```
 

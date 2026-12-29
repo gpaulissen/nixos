@@ -26,7 +26,7 @@ let
     ref = "main";
 #    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
   };
-  nixos-zsh = fetchGit {
+#  nixos-zsh = fetchGit {
 #    url = "https://github.com/gpaulissen/nixos-zsh.git";
 #    ref = "main";
 ##    rev = "0077cdcbe19b84c3dcacd45a14532f5db450e8ee";

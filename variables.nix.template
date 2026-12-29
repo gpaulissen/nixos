@@ -5,4 +5,8 @@
     type = lib.types.str;
     default = "typovrak";
   };
+  options.openssh.settings.PasswordAuthentication = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+  };
 }

@@ -236,14 +236,15 @@ in {
   };
 
   environment.systemPackages = with pkgs; [
-    tree
-    man-db
     jq
-    unzip
-    wget
+    man-db
     podman
     podman-compose
-		zip
+    tree
+    unzip
+    vim
+    wget
+    zip
 	];
 
  	services = {

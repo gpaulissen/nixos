@@ -44,10 +44,10 @@ This repository is the entry point of ```Typovrak NixOS```, a modular and declar
 ```bash
 ❯ tree -a -I ".git*"
 .
-├── configuration.nix # main configuration, imports the modules
-├── LICENSE.md        # MIT license
-├── README.md         # this documentation
-└── variables.nix     # defines your username
+├── configuration.nix      # main configuration, imports the modules
+├── LICENSE.md             # MIT license
+├── README.md              # this documentation
+└── variables.nix.template # template for variables.nix: define username and so on
 
 1 directory, 4 files
 ```
@@ -79,6 +79,7 @@ Add any other files you want to keep.
 #### 1. Clone this repository
 ```bash
 git clone https://github.com/typovrak/nixos.git ~/nixos
+test -f ~/nixos/variables.nix || cp ~/nixos/variables.nix.template ~/nixos/variables.nix
 ```
 
 #### 2. Set your username in ```~/nixos/variables.nix```
@@ -118,6 +119,7 @@ Click the Fork button on GitHub to copy this configuration to your account.
 
 ```bash
 git clone https://github.com/<YOUR_USERNAME>/nixos.git ~/nixos
+test -f ~/nixos/variables.nix || cp ~/nixos/variables.nix.template ~/nixos/variables.nix
 ```
 
 #### 3. Set your username in ```~/nixos/variables.nix```

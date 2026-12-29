@@ -19,7 +19,7 @@ let
   nixos-ssh = fetchGit {
     url = "https://github.com/gpaulissen/nixos-ssh.git";
     ref = "main";
-    rev = "d2a01452ca0448e1d6f2a7c01e14617f065a9aaa"; # TO DO: update anytime
+    rev = "4260adf2c14db729f130e40468af639c04bf449e"; # TO DO: update anytime
   };
   nixos-git = fetchGit {
     url = "https://github.com/gpaulissen/nixos-git.git";

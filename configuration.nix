@@ -1,30 +1,35 @@
 { config, pkgs, lib, ... }:
 
-#let
-#	nixos-projects = fetchGit {
-#    url = "https://github.com/gpaulissen/nixos-projects.git";
-#    ref = "main";
-##    rev = "23c9dcd9ffbbc805f336ae8bbdcaa94f4a1f5a00";
-#  };
-#  nixos-zsh = fetchGit {
+let
+  nixos-locale = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-locale.git";
+    ref = "main";
+#    rev = "2eb03936d7daba2d62e78d353ce07bbdf5e8601b";
+  };
+	nixos-projects = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-projects.git";
+    ref = "main";
+#    rev = "23c9dcd9ffbbc805f336ae8bbdcaa94f4a1f5a00";
+  };
+  nixos-bash = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-bash.git";
+    ref = "main";
+#    rev = "9f0bd593f9420b34881cf1fac6ca4d3630421795";
+  };
+  nixos-ssh = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-ssh.git";
+    ref = "main";
+#    rev = "21357c7e08a295cc55e88ad16085dc47a97efe32";
+  };
+  nixos-git = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-git.git";
+    ref = "main";
+#    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
+  };
+  nixos-zsh = fetchGit {
 #    url = "https://github.com/gpaulissen/nixos-zsh.git";
 #    ref = "main";
 ##    rev = "0077cdcbe19b84c3dcacd45a14532f5db450e8ee";
-#  };
-#  nixos-bash = fetchGit {
-#    url = "https://github.com/gpaulissen/nixos-bash.git";
-#    ref = "main";
-##    rev = "9f0bd593f9420b34881cf1fac6ca4d3630421795";
-#  };
-#  nixos-ssh = fetchGit {
-#    url = "https://github.com/gpaulissen/nixos-ssh.git";
-#    ref = "main";
-##    rev = "21357c7e08a295cc55e88ad16085dc47a97efe32";
-#  };
-#  nixos-git = fetchGit {
-#    url = "https://github.com/gpaulissen/nixos-git.git";
-#    ref = "main";
-##    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
 #  };
 #  nixos-flatpak = fetchGit {
 #    url = "https://github.com/gpaulissen/nixos-flatpak.git";
@@ -121,11 +126,6 @@
 #    ref = "main";
 ##    rev = "0ecefadefacbd5156375966bb21441f288072f7b";
 #  };
-#  nixos-locale = fetchGit {
-#    url = "https://github.com/gpaulissen/nixos-locale.git";
-#    ref = "main";
-##    rev = "2eb03936d7daba2d62e78d353ce07bbdf5e8601b";
-#  };
 #  nixos-bat = fetchGit {
 #    url = "https://github.com/gpaulissen/nixos-bat.git";
 #    ref = "main";
@@ -166,11 +166,11 @@ in {
 		/etc/nixos/hardware-configuration.nix
 		/etc/nixos/variables.nix
 # -- mandatory for home-server
-#    (import "${nixos-locale}/configuration.nix")
-#    (import "${nixos-projects}/configuration.nix")
-#    (import "${nixos-bash}/configuration.nix")
-#    (import "${nixos-ssh}/configuration.nix")
-#    (import "${nixos-git}/configuration.nix")
+    (import "${nixos-locale}/configuration.nix")
+    (import "${nixos-projects}/configuration.nix")
+    (import "${nixos-bash}/configuration.nix")
+    (import "${nixos-ssh}/configuration.nix")
+    (import "${nixos-git}/configuration.nix")
 # -- optional
 #    (import "${nixos-zsh}/configuration.nix")
 #    (import "${nixos-flatpak}/configuration.nix")

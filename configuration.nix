@@ -236,6 +236,7 @@ in {
   };
 
   environment.systemPackages = with pkgs; [
+    firefox
     jq
     man-db
     podman

@@ -239,53 +239,11 @@ in {
     tree
     man-db
     jq
-    gcc
-    ripgrep
-    fd
     unzip
-    fuse
-    inxi
     wget
     podman
     podman-compose
-    tmux
-    gdu
-    fzf
-    filezilla
-    gedit
-    vscode
-    slack
-    discord
-    rnote
-    xclip
-    copyq
-    gnome-disk-utility
-    lolcat
-    ascii-image-converter
-    mlocate
-    pciutils
-		live-server
-		nodejs_24
-		pnpm
-		tealdeer
-		gnumake
-		gitleaks
-		trivy
-		dive
-		calc
-		zellij
-		wdiff
-		insomnia
 		zip
-		zed-editor
-		code-cursor
-		davinci-resolve
-		ffmpeg
-		asciinema
-		railway
-		stripe-cli
-		visidata
-		clever-tools
 	];
 
  	services = {

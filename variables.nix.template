@@ -9,4 +9,8 @@
     type = lib.types.bool;
     default = true;
   };
+  options.openssh.settings.X11Forwarding = lib.mkOption {
+    type = lib.types.bool;
+    default = false;
+  };
 }

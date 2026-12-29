@@ -245,6 +245,8 @@ in {
     unzip
     vim
     wget
+    xauth
+    xeyes
     zip
 	];
 

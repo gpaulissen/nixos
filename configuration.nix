@@ -22,12 +22,12 @@ let
     rev = "f1b938c3b81dd63a0f7bc480df9ae1038041cd1a"; # TO DO: update anytime
   };
   nixos-git = fetchGit {
-    url = "git@github.com:gpaulissen/nixos-git.git"; # private repo
+    url = "https://github.com/gpaulissen/nixos-git.git";
     ref = "main";
 #    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
   };
   nixos-podman = fetchGit {
-    url = "https://github.com/gpaulissen/nixos-podman.git";
+    url = "ssh://git@github.com/gpaulissen/nixos-podman.git"; # private repo
     ref = "main";
   };
 #  nixos-zsh = fetchGit {

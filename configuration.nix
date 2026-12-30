@@ -26,6 +26,10 @@ let
     ref = "main";
 #    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
   };
+  nixos-podman = fetchGit {
+    url = "https://github.com/gpaulissen/nixos-podman.git";
+    ref = "main";
+  };
 #  nixos-zsh = fetchGit {
 #    url = "https://github.com/gpaulissen/nixos-zsh.git";
 #    ref = "main";
@@ -171,6 +175,7 @@ in {
     (import "${nixos-bash}/configuration.nix")
     (import "${nixos-ssh}/configuration.nix")
     (import "${nixos-git}/configuration.nix")
+    (import "${nixos-podman}/configuration.nix")
 # -- optional
 #    (import "${nixos-zsh}/configuration.nix")
 #    (import "${nixos-flatpak}/configuration.nix")
@@ -229,7 +234,6 @@ in {
 				"networkmanager"
 				"wheel"
 				"audio"
-        "podman"
 			];
 		};
   	groups.mlocate = {};
@@ -239,9 +243,6 @@ in {
     firefox
     jq
     man-db
-    passt # for podman
-    podman
-    podman-compose
     tree
     unzip
     vim
@@ -253,11 +254,6 @@ in {
 
  	services = {
 		printing.enable = true;
-	};
-
-	virtualisation.podman = {
-		package = pkgs.podman;
-		enable = true;
 	};
 
 	zramSwap.enable = true;

@@ -229,7 +229,7 @@ in {
 				"networkmanager"
 				"wheel"
 				"audio"
-        "docker"
+        "podman"
 			];
 		};
   	groups.mlocate = {};
@@ -239,8 +239,9 @@ in {
     firefox
     jq
     man-db
-    docker
-    docker-compose
+    passt # for podman
+    podman
+    podman-compose
     tree
     unzip
     vim
@@ -254,8 +255,8 @@ in {
 		printing.enable = true;
 	};
 
-	virtualisation.docker = {
-		package = pkgs.docker;
+	virtualisation.podman = {
+		package = pkgs.podman;
 		enable = true;
 	};
 

@@ -27,7 +27,7 @@ let
 #    rev = "3331972f03dbc4571ff8ebcfbd10e5862bf553d2";
   };
   nixos-podman = fetchGit {
-    url = "ssh://git@github.com/gpaulissen/nixos-podman.git"; # private repo
+    url = "https://github.com/gpaulissen/nixos-podman.git"; # private repo
     ref = "main";
   };
 #  nixos-zsh = fetchGit {

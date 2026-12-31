@@ -6,7 +6,7 @@ let
     ref = "main";
 #    rev = "2eb03936d7daba2d62e78d353ce07bbdf5e8601b";
   };
-	nixos-projects = fetchGit {
+  nixos-projects = fetchGit {
     url = "https://github.com/gpaulissen/nixos-projects.git";
     ref = "main";
 #    rev = "23c9dcd9ffbbc805f336ae8bbdcaa94f4a1f5a00";
@@ -150,26 +150,26 @@ let
 #    url = "https://github.com/gpaulissen/nixos-stylus.git";
 #    ref = "main";
 ##    rev = "e760d17e56fefb3a9386673c48aabbb0cd9018d2";
-#	};
-#	nixos-nemo = fetchGit {
-#		url = "https://github.com/gpaulissen/nixos-nemo.git";
-#		ref = "main";
-##		rev = "4c5a2f449958144b18f0a8e6d22b5c793e23e9f5";
-#	};
-#	nixos-zellij = fetchGit {
-#		url = "https://github.com/gpaulissen/nixos-zellij.git";
-#		ref = "main";
-##		rev = "7b8d45de50c69ff9433bcb33c57419c6721844aa";
-#	};
-#	nixos-ccburn = fetchGit {
-#		url = "https://github.com/gpaulissen/nixos-ccburn.git";
-#		ref = "main";
-##		rev = "84542b289b6e9fb5fa431ff3a1002d4690e7d364";
-#	};
+# };
+# nixos-nemo = fetchGit {
+#   url = "https://github.com/gpaulissen/nixos-nemo.git";
+#   ref = "main";
+##    rev = "4c5a2f449958144b18f0a8e6d22b5c793e23e9f5";
+# };
+# nixos-zellij = fetchGit {
+#   url = "https://github.com/gpaulissen/nixos-zellij.git";
+#   ref = "main";
+##    rev = "7b8d45de50c69ff9433bcb33c57419c6721844aa";
+# };
+# nixos-ccburn = fetchGit {
+#   url = "https://github.com/gpaulissen/nixos-ccburn.git";
+#   ref = "main";
+##    rev = "84542b289b6e9fb5fa431ff3a1002d4690e7d364";
+# };
 in {
   imports = [
-		/etc/nixos/hardware-configuration.nix
-		/etc/nixos/variables.nix
+    /etc/nixos/hardware-configuration.nix
+    /etc/nixos/variables.nix
 # -- mandatory for home-server
     (import "${nixos-locale}/configuration.nix")
     (import "${nixos-projects}/configuration.nix")
@@ -202,45 +202,47 @@ in {
 #    (import "${nixos-lightdm}/configuration.nix")
 #    (import "${nixos-i3}/configuration.nix")
 #    (import "${nixos-stylus}/configuration.nix")
-#		(import "${nixos-nemo}/configuration.nix")
-#		(import "${nixos-zellij}/configuration.nix")
-#		(import "${nixos-ccburn}/configuration.nix")
+#   (import "${nixos-nemo}/configuration.nix")
+#   (import "${nixos-zellij}/configuration.nix")
+#   (import "${nixos-ccburn}/configuration.nix")
   ];
 
-	system = { stateVersion = "24.11"; };
+  system = { stateVersion = "24.11"; };
 
- 	boot.loader = {
+  boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
 
-	networking = {
-		hostName = "typonixos";
-		networkmanager.enable = true;
-		hosts."127.0.0.1" = [ "passbolt.local" ];
-	};
+  networking = {
+    hostName = "typonixos";
+    networkmanager.enable = true;
+    hosts."127.0.0.1" = [ "passbolt.local" ];
+  };
 
-	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-	nixpkgs.config.allowUnfree = false;
+  nixpkgs.config.allowUnfree = false;
 
-	hardware = {
-		graphics.enable = true;
-	};
+  hardware = {
+    graphics.enable = true;
+  };
 
-	users = {
-		users.${config.username} = {
-			isNormalUser = true;
-    	extraGroups = [
-				"networkmanager"
-				"wheel"
-				"audio"
-			];
-		};
-  	groups.mlocate = {};
+  users = {
+    users.${config.username} = {
+      isNormalUser = true;
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "audio"
+      ];
+    };
+    groups.mlocate = {};
   };
 
   environment.systemPackages = with pkgs; [
+    docker
+    docker-compose
     firefox
     jq
     man-db
@@ -251,12 +253,12 @@ in {
     xauth
     xeyes
     zip
-	];
+  ];
 
- 	services = {
-		printing.enable = true;
-	};
+  services = {
+    printing.enable = true;
+  };
 
-	zramSwap.enable = true;
-	systemd.oomd.enable = true;
+  zramSwap.enable = true;
+  systemd.oomd.enable = true;
 }

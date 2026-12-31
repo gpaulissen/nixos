@@ -24,7 +24,7 @@ let
   nixos-podman = fetchGit {
     url = "https://github.com/gpaulissen/nixos-podman.git"; # private repo
     ref = "main";
-    rev = "2ee81bcfb83c1c0d7bac39d2de4faf4bca83ee9b"; # TO DO: update anytime
+    rev = "1e9a64cc18f2d8f8c9a842a92f8207b4a78df502"; # TO DO: update anytime
   };
   nixos-ssh = fetchGit {
     url = "https://github.com/gpaulissen/nixos-ssh.git";
@@ -235,9 +235,14 @@ in {
         "networkmanager"
         "wheel"
         "audio"
+        "docker"
       ];
     };
     groups.mlocate = {};
+  };
+
+  virtualisation.docker = {
+    enable = true;
   };
 
   environment.systemPackages = with pkgs; [

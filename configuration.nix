@@ -24,7 +24,7 @@ let
   nixos-podman = fetchGit {
     url = "https://github.com/gpaulissen/nixos-podman.git"; # private repo
     ref = "main";
-    rev = "4691059f60bb2e609075c459ed81ac5c07b91c30"; # TO DO: update anytime
+    rev = "2ee81bcfb83c1c0d7bac39d2de4faf4bca83ee9b"; # TO DO: update anytime
   };
   nixos-ssh = fetchGit {
     url = "https://github.com/gpaulissen/nixos-ssh.git";

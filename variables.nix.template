@@ -5,6 +5,10 @@
     type = lib.types.str;
     default = "typovrak";
   };
+  options.openssh.settings.AuthorizedKey = lib.mkOption {
+    type = lib.types.str;
+    default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFecu6SFNrpcJk6L75ljy745zT1hsNhdA+DSSLHpBpzJ gpaulissen"; # content of id_ed25519-macmini.pub
+  };
   options.openssh.settings.X11Forwarding = lib.mkOption {
     type = lib.types.bool;
     default = false;

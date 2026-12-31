@@ -5,9 +5,14 @@
     type = lib.types.str;
     default = "typovrak";
   };
+  # Set the next parameter to false only when the public key works well
   options.openssh.settings.PasswordAuthentication = lib.mkOption {
     type = lib.types.bool;
     default = true;
+  };
+  options.openssh.settings.KbdInteractiveAuthentication = lib.mkOption {
+    type = lib.types.bool;
+    default = false;
   };
   options.openssh.settings.X11Forwarding = lib.mkOption {
     type = lib.types.bool;
